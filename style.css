@@ -1,0 +1,343 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+:root {
+  --bg: #0b0f17;
+  --panel: #131a26;
+  --panel-alt: #0f1520;
+  --border: #263245;
+  --text: #e2e8f0;
+  --muted: #8b9bb4;
+  --low: #3b485e;
+  --high: #00f5d4;
+  --high-glow: rgba(0, 245, 212, 0.45);
+  --danger: #f87171;
+  --grid-size: 20px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background: rgba(0, 245, 212, 0.15);
+  color: var(--high);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.brand h1 {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.palette, .sim-controls, .presets, .io-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-controls {
+  margin-left: auto;
+}
+
+button {
+  background: #1c2536;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+button:hover {
+  background: #273349;
+  border-color: #3b4d6b;
+}
+
+button.primary {
+  background: rgba(0, 245, 212, 0.15);
+  border-color: var(--high);
+  color: var(--high);
+  font-weight: 700;
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.speed-control input {
+  width: 80px;
+  accent-color: var(--high);
+}
+
+.tick-counter {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 78px;
+  text-align: right;
+}
+
+.tick-counter strong {
+  color: var(--text);
+}
+
+.subbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  background: var(--panel-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.sub-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.hint-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 16px;
+  background: #090d14;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hint-bar strong {
+  color: var(--text);
+}
+
+.workspace-wrapper {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.board {
+  position: relative;
+  width: 1600px;
+  height: 1000px;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(38, 50, 69, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 50, 69, 0.35) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+.wire-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.node-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wire-path {
+  fill: none;
+  stroke: var(--low);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  cursor: pointer;
+  pointer-events: stroke;
+  transition: stroke 0.08s;
+}
+
+.wire-path.high {
+  stroke: var(--high);
+  filter: drop-shadow(0 0 6px var(--high-glow));
+}
+
+.wire-path:hover {
+  stroke: var(--danger);
+  stroke-width: 5;
+}
+
+.wire-preview {
+  fill: none;
+  stroke: var(--high);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  pointer-events: none;
+}
+
+.gate-node {
+  position: absolute;
+  width: 120px;
+  min-height: 64px;
+  background: #161f2e;
+  border: 1.5px solid #32425c;
+  border-radius: 8px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+
+.gate-node:active {
+  cursor: grabbing;
+}
+
+.gate-node.high-node {
+  border-color: var(--high);
+}
+
+.gate-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(50, 66, 92, 0.5);
+}
+
+.gate-del {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.gate-del:hover {
+  background: transparent;
+  color: var(--danger);
+}
+
+.gate-body {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.gate-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.toggle-switch {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--low);
+  border: 1px solid #4b5d7a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.toggle-switch.on {
+  background: var(--high);
+  color: #081018;
+  border-color: var(--high);
+  box-shadow: 0 0 12px var(--high-glow);
+}
+
+.led-bulb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid #475569;
+  transition: background 0.08s, box-shadow 0.08s;
+}
+
+.led-bulb.on {
+  background: var(--high);
+  border-color: #ffffff;
+  box-shadow: 0 0 18px 4px var(--high-glow);
+}
+
+.pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--low);
+  border: 2px solid #0b0f17;
+  cursor: crosshair;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.08s;
+}
+
+.pin:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.pin.high {
+  background: var(--high);
+  box-shadow: 0 0 8px var(--high-glow);
+}
+
+.pin.selected-pin {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}
