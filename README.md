@@ -4,7 +4,7 @@ An interactive fixed-grid digital logic simulator built in pure Vanilla HTML, CS
 
 ## Live Demo & Screenshot
 
-* **Live Demo:** https://github.io
+* **Live Demo:** https://winbycode-git.github.io/gatecraft-lite/
 * **Screenshot:**
 
 ![GateCraft Demo](./screenshot.png)
