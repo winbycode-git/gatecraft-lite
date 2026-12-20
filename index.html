@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GateCraft (Lite) — Digital Logic Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">LOGIC</span>
+      <h1>GATECRAFT (LITE)</h1>
+    </div>
+
+    <div class="palette" role="toolbar" aria-label="Component Palette">
+      <button type="button" class="add-btn" data-type="INPUT">+ Toggle Input</button>
+      <button type="button" class="add-btn" data-type="OUTPUT">+ LED Output</button>
+      <button type="button" class="add-btn" data-type="AND">+ AND</button>
+      <button type="button" class="add-btn" data-type="OR">+ OR</button>
+      <button type="button" class="add-btn" data-type="NOT">+ NOT</button>
+      <button type="button" class="add-btn" data-type="XOR">+ XOR</button>
+      <button type="button" class="add-btn" data-type="NOR">+ NOR</button>
+    </div>
+
+    <div class="sim-controls">
+      <button type="button" id="play-pause-btn" class="primary">Pause</button>
+      <button type="button" id="step-btn">Step</button>
+      <label class="speed-control">
+        <span>Speed</span>
+        <input type="range" id="speed-slider" min="1" max="20" value="5" />
+        <span id="speed-label">5 Hz</span>
+      </label>
+      <span class="tick-counter">Tick: <strong id="tick-count">0</strong></span>
+    </div>
+  </header>
+
+  <section class="subbar">
+    <div class="presets">
+      <span class="sub-label">PRESETS:</span>
+      <button type="button" id="preset-sr">Load SR-Latch</button>
+      <button type="button" id="preset-ha">Load Half Adder</button>
+      <button type="button" id="clear-btn" class="danger">Clear Board</button>
+    </div>
+
+    <div class="io-controls">
+      <button type="button" id="export-btn">Export JSON</button>
+      <button type="button" id="import-btn">Import JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden />
+    </div>
+  </section>
+
+  <div class="hint-bar">
+    <span>Click an <strong>output pin (right)</strong> then an <strong>input pin (left)</strong> to wire.</span>
+    <span>Click a <strong>wire</strong> to delete it. Click a <strong>Toggle Input</strong> switch to flip 0/1.</span>
+  </div>
+
+  <main class="workspace-wrapper">
+    <div id="board" class="board">
+      <svg id="wire-layer" class="wire-layer"></svg>
+      <div id="node-layer" class="node-layer"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
