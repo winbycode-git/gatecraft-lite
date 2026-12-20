@@ -1,6 +1,7 @@
 (() => {
   const GRID_SIZE = 20;
   const STORAGE_KEY = 'gatecraft_lite_circuit_v1';
+  const SVG_NS = 'http://w3.org';
 
   const GATE_SPECS = {
     INPUT: { label: 'SWITCH', inputs: 0, outputs: 1 },
@@ -248,7 +249,7 @@
   }
 
   function renderWireElement(wire) {
-    const path = document.createElementNS('http://w3.org', 'path');
+    const path = document.createElementNS(SVG_NS, 'path');
     path.id = wire.id;
     path.classList.add('wire-path');
     path.addEventListener('click', (e) => {
@@ -402,7 +403,7 @@
       pendingOutputPin = { pinId, el: pinEl };
       pinEl.classList.add('selected-pin');
 
-      previewPath = document.createElementNS('http://w3.org', 'path');
+      previewPath = document.createElementNS(SVG_NS, 'path');
       previewPath.classList.add('wire-preview');
       wireLayer.appendChild(previewPath);
       return;
